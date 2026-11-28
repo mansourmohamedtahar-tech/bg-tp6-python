@@ -1,3 +1,5 @@
+import json
+
 compte1 = {"nom": "compte1", "solde": 1000}
 compte2 = {"nom": "compte2", "solde": 500}
 compte3 = {"nom": "compte3", "solde": 3000}
