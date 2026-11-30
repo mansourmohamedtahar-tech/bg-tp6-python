@@ -1,52 +1,44 @@
+# Import du module json (slide 33)
 import json
 
-students =[(1000,"JOHN","DOE",14,5),(2000,"BOB","CARLTON",7,1),(3000,"RAYANE","SMITH",13,3)]
-
-def A(students:list):
-
-    resultat = []
-
-    for student in students:
-        mat = student[0]
-        note = student[3]
-
-        if B(note):
-            decision = "ADMIS"
-        else:
-            decision = "AJOURNE"
-
-        resultat.append({"mat": mat, "result": decision})
-
-    return resultat
-
-
-  
-
-
-def B(note:float):
-  if note>=10 :
-    return True
-  else:
-    return False
-
-
-def C(students: list):
-    for student in students:
-        mat = student[0]
-        note = student[3]
-
-        if B(note):
-            print(f"{mat}: ADMIS")
-        else:
-            print(f"{mat}: AJOURNE")
-
-
+#cree un tuple slide 28
 students = [
     (1000, "JOHN", "DOE", 14, 5),
     (2000, "BOB", "CARLTON", 7, 1),
-    (3000, "RAYANE", "SMITH", 13, 3)
+    (3000, "RAYANE", "SMITH", 13, 3),
 ]
 
-print(A(students))
-C(students)
-  
+
+# Définition d'une fonction avec typage des paramètres et du retour (slides 40)
+def B(moyenne: float) -> bool:
+    return moyenne >= 10
+
+
+def A(students: list) -> str:
+    # Compréhension de liste (slide 39) 
+    total = sum([s[3] * s[4] for s in students])
+    coef = sum([s[4] for s in students])
+    moyenne = total / coef  # Opérateurs arithmétiques (slide 34)
+
+    # Liste de dictionnaires (slide 32)
+    # Appel de B + condition if/else  (slide 35)
+    resultats = [
+        {"mat": s[0], "result": "ADMIS" if B(moyenne) else "AJOURNE"}
+        for s in students
+    ]
+    # return de json slide 33
+    return json.dumps(resultats)
+
+
+def C():
+    # Boucle for (slide 38) : parcours de chaque étudiant
+    for s in students:
+        # Condition if/else (slide 35) 
+        resultat = "ADMIS" if B(s[3]) else "AJOURNE"
+        print(f"{s[0]}: {resultat}")  # print (slide 16)
+
+
+# Point d'entrée du programme (slide 55)
+if __name__ == "__main__":
+    print(A(students))
+    C()
